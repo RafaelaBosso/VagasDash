@@ -84,3 +84,11 @@ def listar_candidaturas():
             candidaturas_salvas.append(dict_candidatura)
 
     return candidaturas_salvas
+
+def excluir_candidatura(id_candidatura):
+    with closing(sqlite3.connect(caminho_banco)) as conexao, conexao:
+        
+        cursor = conexao.execute("DELETE FROM candidaturas WHERE id = ?", (id_candidatura,))
+        
+        if cursor.rowcount == 0:
+            raise ValueError(f"Candidatura com ID {id_candidatura} não encontrada.")
