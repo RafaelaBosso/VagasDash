@@ -18,6 +18,8 @@ def navegacao():
         position="top",
     )
 
+    st.logo("assets/RBlogoFundoClaro.png", size="large")
+
     pg.run()
 
 
